@@ -1,0 +1,27 @@
+<h1>Espetáculos</h1>
+<% if (espetaculos.length === 0) { %>
+  <p>Nenhum espetáculo cadastrado.</p>
+<% } else { %>
+  <table border="1" cellpadding="6">
+    <thead>
+      <tr>
+        <th>#</th>
+        <th>Título</th>
+        <th>Data</th>
+        <th>Lotação</th>
+        <th>Teatro</th>
+      </tr>
+    </thead>
+    <tbody>
+      <% espetaculos.forEach(function (e) { %>
+        <tr>
+          <td>#<%= e.id %></td>
+          <td><%= e.titulo %></td>
+          <td><%= e.data %></td>
+          <td><%= e.lotacao %></td>
+          <td><%= e.teatro ? e.teatro.nome : '-' %></td>
+        </tr>
+      <% }); %>
+    </tbody>
+  </table>
+<% } %>
