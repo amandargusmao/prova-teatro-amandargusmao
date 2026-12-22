@@ -1,0 +1,49 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "sqlite"
+  url = env("DATABASE_URL")
+}
+
+model Teatro {
+  id          Int          @id @default(autoincrement())
+  nome        String
+  cidade      String
+  espetaculos Espetaculo[]
+
+  @@map("teatros")
+}
+
+model Espetaculo {
+  id       Int       @id @default(autoincrement())
+  titulo   String
+  data     String
+  lotacao  Int
+  teatroId Int       @map("teatro_id")
+  teatro   Teatro    @relation(fields: [teatroId], references: [id])
+  bilhetes Bilhete[]
+
+  @@map("espetaculos")
+}
+
+model Espectador {
+  id       Int       @id @default(autoincrement())
+  nome     String
+  email    String    @unique
+  bilhetes Bilhete[]
+
+  @@map("espectadores")
+}
+
+model Bilhete {
+  id           Int        @id @default(autoincrement())
+  espectadorId Int        @map("espectador_id")
+  espetaculoId Int        @map("espetaculo_id")
+  espectador   Espectador @relation(fields: [espectadorId], references: [id])
+  espetaculo   Espetaculo @relation(fields: [espetaculoId], references: [id])
+
+  @@unique([espectadorId, espetaculoId])
+  @@map("bilhetes")
+}
